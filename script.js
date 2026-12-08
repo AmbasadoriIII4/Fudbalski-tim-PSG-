@@ -1,54 +1,63 @@
+const KORPA_KLJUC = "fkrn_korpa_v1";
+const DOSTAVA_CENA = 300;
+
+/* POMOĆNE FUNKCIJE ZA KORPU */
+function ucitajKorpu() {
+  try {
+    return JSON.parse(localStorage.getItem(KORPA_KLJUC)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function azurirajBrojacKorpe() {
+  const brojac = document.getElementById("navbarKorpaBrojac");
+  if (!brojac) return;
+  const korpa = ucitajKorpu();
+  const ukupnoKomada = korpa.reduce(
+    (suma, stavka) => suma + (Number(stavka.kolicina) || 1),
+    0
+  );
+  brojac.textContent = `(${ukupnoKomada})`;
+}
+
+function sacuvajKorpu(korpa) {
+  localStorage.setItem(KORPA_KLJUC, JSON.stringify(korpa));
+  azurirajBrojacKorpe();
+}
+
+function formatirajRSD(iznos) {
+  return iznos.toLocaleString("sr-RS") + " RSD";
+}
+
+/* NAVBAR I PRETRAGA */
 const navbar = document.getElementById("navbar");
 const searchContainer = document.getElementById("searchContainer");
 const searchInput = document.getElementById("pretraga");
 const searchToggle = document.getElementById("searchToggle");
-
-/* 3. FRAME 10: MODAL KORPA */
-
-const korpaModal = document.getElementById("korpaModal");
-const korpaLista = document.getElementById("korpaLista");
-const korpaUkupnaCena = document.getElementById("korpaUkupnaCena");
-const idiNaCheckout = document.getElementById("idiNaCheckout");
-const zatvoriKorpaModal = document.getElementById("zatvoriKorpaModal");
-const dresMinijature = document.getElementById("dresMinijature");
-
-/* 4. FRAME 11: LOGIKA ZA CHECKOUT.HTML */
-
-const checkoutForma = document.getElementById("checkoutForma");
-const checkoutStavke = document.getElementById("checkoutStavke");
-const checkoutUkupnaCena = document.getElementById("checkoutUkupnaCena");
-const checkoutPotvrda = document.getElementById("checkoutPotvrda");
-const potvrdaDetalji = document.getElementById("potvrdaDetalji");
-
-  // NAVBAR KORPA BROJAČ I RIDAJREKTER
-  
-  const navbarKorpaBtn = document.getElementById("navbarKorpaBtn");
-  const navbarKorpaBrojac = document.getElementById("navbarKorpaBrojac");
+const navbarKorpaBtn = document.getElementById("navbarKorpaBtn");
 
 let lastScrollY = window.scrollY;
 let hideTimer;
 
 function updateNavbar() {
+  if (!navbar) return;
   const currentScrollY = window.scrollY;
 
   clearTimeout(hideTimer);
 
   if (currentScrollY <= 0 || currentScrollY < lastScrollY) {
-    // Show navbar when scrolling up or at the top
     navbar.classList.remove(
       "navbar-hidden",
       "navbar-red-hidden",
       "navbar-border-hidden"
     );
   } else if (currentScrollY > lastScrollY) {
-    // Step 1: Hide the blue border
     navbar.classList.add("navbar-border-hidden");
 
-    // Step 2: Fade out the red background and contents
     hideTimer = setTimeout(() => {
       navbar.classList.add("navbar-red-hidden");
 
-      // Step 3: Slide the navbar away
       hideTimer = setTimeout(() => {
         navbar.classList.add("navbar-hidden");
       }, 300);
@@ -58,45 +67,46 @@ function updateNavbar() {
   lastScrollY = currentScrollY;
 }
 
-window.addEventListener("scroll", updateNavbar, {
-  passive: true
-});
+if (navbar) {
+  window.addEventListener("scroll", updateNavbar, { passive: true });
+  updateNavbar();
+}
 
-updateNavbar();
+if (searchToggle && searchContainer && searchInput) {
+  searchToggle.addEventListener("click", function () {
+    const isOpen = searchContainer.classList.toggle("active");
 
-searchToggle.addEventListener("click", function () {
-  const isOpen = searchContainer.classList.toggle("active");
+    searchToggle.setAttribute("aria-expanded", isOpen);
+    searchToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Zatvori pretragu" : "Otvori pretragu"
+    );
 
-  searchToggle.setAttribute("aria-expanded", isOpen);
-  searchToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Zatvori pretragu" : "Otvori pretragu"
-  );
-
-  if (isOpen) {
-    searchInput.focus();
-  } else {
-    searchInput.value = "";
-  }
-});
-
-searchInput.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") {
-    searchContainer.classList.remove("active");
-    searchToggle.setAttribute("aria-expanded", "false");
-    searchToggle.setAttribute("aria-label", "Otvori pretragu");
-    searchToggle.focus();
-  }
-
-  if (event.key === "Enter") {
-    const query = searchInput.value.trim();
-
-    if (query !== "") {
-      window.find(query);
+    if (isOpen) {
+      searchInput.focus();
+    } else {
+      searchInput.value = "";
     }
-  }
-});
+  });
 
+  searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      searchContainer.classList.remove("active");
+      searchToggle.setAttribute("aria-expanded", "false");
+      searchToggle.setAttribute("aria-label", "Otvori pretragu");
+      searchToggle.focus();
+    }
+
+    if (event.key === "Enter") {
+      const query = searchInput.value.trim();
+      if (query !== "") {
+        window.find(query);
+      }
+    }
+  });
+}
+
+/* DUGME NAZAD NA VRH */
 const scrollTopBtn = document.getElementById("nazadNaVrh");
 if (scrollTopBtn) {
   scrollTopBtn.addEventListener("click", function () {
@@ -104,98 +114,14 @@ if (scrollTopBtn) {
   });
 }
 
-// Interakcija na stranici Prodavnica
+/* PRODAVNICA: PRETRAGA, PRIKAZ ARTIKLA I MINIJATURE */
 const sopPretraga = document.getElementById("sopPretraga");
 const dresKartice = document.querySelectorAll(".dres-kartica");
-
 const detaljNaziv = document.getElementById("detaljNaziv");
 const detaljCena = document.getElementById("detaljCena");
 const detaljGlavnaSlika = document.getElementById("detaljGlavnaSlika");
-const korpaPoruka = document.getElementById("korpaPoruka");
-
-if (sopPretraga && dresKartice.length) {
-  sopPretraga.addEventListener("input", function () {
-    const upit = this.value.trim().toLowerCase();
-    dresKartice.forEach((kartica) => {
-      const tekst = kartica.textContent.toLowerCase();
-      kartica.style.display = tekst.includes(upit) ? "" : "none";
-    });
-  });
-}
-
-document.querySelectorAll(".dres-kartica .btn-kupi").forEach((btn) => {
-  btn.addEventListener("click", function () {
-    const kartica = this.closest(".dres-kartica");
-    if (!kartica) return;
-    if (detaljNaziv) detaljNaziv.textContent = kartica.dataset.punNaziv;
-    if (detaljCena) detaljCena.textContent = "Cena: " + kartica.dataset.cena;
-    if (detaljGlavnaSlika) detaljGlavnaSlika.src = kartica.dataset.slika;
-    if (korpaPoruka) korpaPoruka.textContent = "";
-    document.getElementById("dresDetalj")?.scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-document.querySelectorAll(".minijatura-btn").forEach((btn) => {
-  btn.addEventListener("click", function () {
-    document
-      .querySelectorAll(".minijatura-btn")
-      .forEach((b) => b.classList.remove("aktivna"));
-    this.classList.add("aktivna");
-    if (detaljGlavnaSlika && this.dataset.img) {
-      detaljGlavnaSlika.src = this.dataset.img;
-    }
-  });
-});
-
-["#polOpcije .opcija-btn", "#velicinaOpcije .opcija-btn"].forEach((selektor) => {
-  document.querySelectorAll(selektor).forEach((btn) => {
-    btn.addEventListener("click", function () {
-      this.parentElement
-        .querySelectorAll(".opcija-btn")
-        .forEach((b) => b.classList.remove("aktivna"));
-      this.classList.add("aktivna");
-    });
-  });
-});
-
+const dresMinijature = document.getElementById("dresMinijature");
 const dodajUKorpuBtn = document.getElementById("dodajUKorpu");
-if (dodajUKorpuBtn && korpaPoruka) {
-  dodajUKorpuBtn.addEventListener("click", function () {
-    const pol =
-      document.querySelector("#polOpcije .opcija-btn.aktivna")?.textContent ||
-      "MUŠKO";
-    const velicina =
-      document.querySelector("#velicinaOpcije .opcija-btn.aktivna")
-        ?.textContent || "M";
-    const naziv = detaljNaziv?.textContent || "Dres";
-    korpaPoruka.textContent = `Dodato u korpu: ${naziv} (${pol}, veličina ${velicina}).`;
-  });
-}
-
-/* Dodati za prodavnicu da može da se izabere koji god artikl i da se doda lepo u korpicu kroz if i addEventListener i tako ta čuda :) */
-
-/* Progamersko društvo, nema nam spasa. Više ne znam ni šta pišem, samo pišem da bih nešto napisao. Svaka solucija kako radi i šta radi...na to nemam nikakav odgovor - Mogger */
-
-const KORPA_KLJUC = "fkrn_korpa_v1";
-const DOSTAVA_CENA = 300;
-
-function ucitajKorpu() {
-  try {
-    return JSON.parse(localStorage.getItem(KORPA_KLJUC)) || [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function sacuvajKorpu(korpa) {
-  localStorage.setItem(KORPA_KLJUC, JSON.stringify(korpa));
-}
-
-function formatirajRSD(iznos) {
-  return iznos.toLocaleString("sr-RS") + " RSD";
-}
-
-/* 1. PRETRAGA PROIZVODA */
 
 if (sopPretraga && dresKartice.length) {
   sopPretraga.addEventListener("input", function () {
@@ -206,8 +132,6 @@ if (sopPretraga && dresKartice.length) {
     });
   });
 }
-
-/* 2. PROMENA PROIZVODA I MINIJATURA (ZELENO ZAOKRUŽENI DEO) */
 
 function poveziMinijature() {
   if (!dresMinijature) return;
@@ -268,7 +192,10 @@ document.querySelectorAll(".dres-kartica .btn-kupi").forEach((btn) => {
     }
 
     const siroveMinijature = kartica.dataset.minijature
-      ? kartica.dataset.minijature.split("|").map((s) => s.trim()).filter(Boolean)
+      ? kartica.dataset.minijature
+          .split("|")
+          .map((s) => s.trim())
+          .filter(Boolean)
       : [glavnaSlika];
 
     postaviMinijature(siroveMinijature);
@@ -282,7 +209,6 @@ document.querySelectorAll(".dres-kartica .btn-kupi").forEach((btn) => {
   });
 });
 
-/* IZBOR POLA I VELIČINE */
 ["#polOpcije .opcija-btn", "#velicinaOpcije .opcija-btn"].forEach((selektor) => {
   document.querySelectorAll(selektor).forEach((btn) => {
     btn.addEventListener("click", function () {
@@ -294,7 +220,12 @@ document.querySelectorAll(".dres-kartica .btn-kupi").forEach((btn) => {
   });
 });
 
-/* 3. FRAME 10: MODAL KORPA */
+/* FRAME 10: MODAL KORPA */
+const korpaModal = document.getElementById("korpaModal");
+const korpaLista = document.getElementById("korpaLista");
+const korpaUkupnaCena = document.getElementById("korpaUkupnaCena");
+const idiNaCheckout = document.getElementById("idiNaCheckout");
+const zatvoriKorpaModal = document.getElementById("zatvoriKorpaModal");
 
 function osveziPrikazKorpe() {
   if (!korpaLista || !korpaUkupnaCena) return;
@@ -357,20 +288,26 @@ function zatvoriKorpu() {
 
 if (dodajUKorpuBtn) {
   dodajUKorpuBtn.addEventListener("click", function () {
-    const naziv = detaljNaziv?.textContent.trim() || "FK Radnički Niš 26/27 - Treći dres";
+    const naziv =
+      detaljNaziv?.textContent.trim() || "FK Radnički Niš 26/27 - Treći dres";
     const id = detaljNaziv?.dataset.id || naziv;
     const cena = parseInt(detaljNaziv?.dataset.cena, 10) || 3499;
-    const slika = detaljGlavnaSlika?.getAttribute("src") || "./slike/shopee/Rectangle 130.png";
+    const slika =
+      detaljGlavnaSlika?.getAttribute("src") ||
+      "./slike/shopee/Rectangle 130.png";
     const pol =
-      document.querySelector("#polOpcije .opcija-btn.aktivna")?.textContent.trim() ||
-      "MUŠKO";
+      document
+        .querySelector("#polOpcije .opcija-btn.aktivna")
+        ?.textContent.trim() || "MUŠKO";
     const velicina =
-      document.querySelector("#velicinaOpcije .opcija-btn.aktivna")?.textContent.trim() ||
-      "M";
+      document
+        .querySelector("#velicinaOpcije .opcija-btn.aktivna")
+        ?.textContent.trim() || "M";
 
     const korpa = ucitajKorpu();
     const postojeci = korpa.find(
-      (item) => item.id === id && item.pol === pol && item.velicina === velicina
+      (item) =>
+        item.id === id && item.pol === pol && item.velicina === velicina
     );
 
     if (postojeci) {
@@ -436,75 +373,78 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-/* 4. FRAME 11: LOGIKA ZA CHECKOUT.HTML */
+/* FRAME 11: LOGIKA ZA CHECKOUT.HTML */
+const checkoutForma = document.getElementById("checkoutForma");
+const checkoutStavke = document.getElementById("checkoutStavke");
+const checkoutUkupnaCena = document.getElementById("checkoutUkupnaCena");
+const checkoutPotvrda = document.getElementById("checkoutPotvrda");
+const potvrdaDetalji = document.getElementById("potvrdaDetalji");
 
 if (checkoutForma && checkoutUkupnaCena) {
   const korpa = ucitajKorpu();
   let zbirArtikala = 0;
-  
+
   if (checkoutStavke) {
     checkoutStavke.innerHTML = korpa
-    .map((item) => {
-      const sub = item.cena * item.kolicina;
+      .map((item) => {
+        const sub = item.cena * item.kolicina;
         zbirArtikala += sub;
         return `
-        <div class="checkout-stavka-red">
-        <span>${item.naziv} (${item.pol}, ${item.velicina}) &times; ${item.kolicina}</span>
-        <span>${formatirajRSD(sub)}</span>
-        </div>
+          <div class="checkout-stavka-red">
+            <span>${item.naziv} (${item.pol}, ${item.velicina}) &times; ${item.kolicina}</span>
+            <span>${formatirajRSD(sub)}</span>
+          </div>
         `;
       })
       .join("");
+  }
+
+  const ukupnoSaDostavom = zbirArtikala + (korpa.length ? DOSTAVA_CENA : 0);
+  checkoutUkupnaCena.textContent =
+    "Ukupna cena " + formatirajRSD(ukupnoSaDostavom);
+
+  checkoutForma.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const ime = document.getElementById("kupacIme")?.value.trim() || "";
+    const prezime = document.getElementById("kupacPrezime")?.value.trim() || "";
+    const adresa = document.getElementById("kupacAdresa")?.value.trim() || "";
+    const grad = document.getElementById("kupacGrad")?.value.trim() || "";
+
+    sacuvajKorpu([]);
+    localStorage.removeItem(KORPA_KLJUC);
+    azurirajBrojacKorpe();
+
+    checkoutForma.hidden = true;
+    if (checkoutPotvrda) checkoutPotvrda.hidden = false;
+    if (potvrdaDetalji) {
+      potvrdaDetalji.textContent = `Hvala ${ime} ${prezime}! Paket za adresu ${adresa}, ${grad} (ukupno ${formatirajRSD(
+        ukupnoSaDostavom
+      )}, plaćanje pouzećem) biće isporučen za 1–3 radna dana.`;
     }
-    
-    const ukupnoSaDostavom = zbirArtikala + (korpa.length ? DOSTAVA_CENA : 0);
-    checkoutUkupnaCena.textContent = "Ukupna cena " + formatirajRSD(ukupnoSaDostavom);
-    
-    checkoutForma.addEventListener("submit", function (e) {
+  });
+}
+
+/* NAVBAR KORPA LINK I INICIJALIZACIJA */
+if (navbarKorpaBtn) {
+  navbarKorpaBtn.addEventListener("click", function (e) {
+    if (korpaModal && typeof otvoriKorpu === "function") {
       e.preventDefault();
-      const ime = document.getElementById("kupacIme")?.value.trim() || "";
-      const prezime = document.getElementById("kupacPrezime")?.value.trim() || "";
-      const adresa = document.getElementById("kupacAdresa")?.value.trim() || "";
-      const grad = document.getElementById("kupacGrad")?.value.trim() || "";
-      
-      localStorage.removeItem(KORPA_KLJUC);
-      checkoutForma.hidden = true;
-      if (checkoutPotvrda) checkoutPotvrda.hidden = false;
-      if (potvrdaDetalji) {
-        potvrdaDetalji.textContent = `Hvala ${ime} ${prezime}! Paket za adresu ${adresa}, ${grad} (ukupno ${formatirajRSD(
-          ukupnoSaDostavom
-        )}, plaćanje pouzećem) biće isporučen za 1–3 radna dana.`;
-      }
-    });
-  }
-  
-  // NAVBAR KORPA BROJAČ I RIDAJREKTER
-  
-  function azurirajBrojacKorpe() {
-    if (!navbarKorpaBrojac) return;
-    const korpa = ucitajKorpu();
-    const ukupnoKomada = korpa.reduce((suma, stavka) => suma + stavka.kolicina, 0);
-    navbarKorpaBrojac.textContent = `(${ukupnoKomada})`;
-  }
-  
-  if (navbarKorpaBtn) {
-    navbarKorpaBtn.addEventListener("click", function (e) {
-      // Ako postoji modal korpe na trenutnoj stranici, otvori ga
-      if (typeof otvoriKorpu === "function" && document.getElementById("korpaModal")) {
-        e.preventDefault();
-        otvoriKorpu();
-      } else {
-        // Ako si na drugoj stranici (npr. vesti.html ili istorija.html), vodi na prodavnicu
-        this.setAttribute("href", "./prodavnica.html?korpa=1");
-      }
-    });
-  }
-  
+      otvoriKorpu();
+    } else {
+      this.setAttribute("href", "./prodavnica.html#korpa");
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  if (window.location.hash === "#korpa" && typeof otvoriKorpu === "function") {
+  azurirajBrojacKorpe();
+  const parametri = new URLSearchParams(window.location.search);
+  if (
+    (window.location.hash === "#korpa" || parametri.get("korpa") === "1") &&
+    korpaModal
+  ) {
     otvoriKorpu();
   }
 });
 
-  // Pozovi pri učitavanju stranice i svaki put kad se korpa promeni
-  azurirajBrojacKorpe();
+azurirajBrojacKorpe();
