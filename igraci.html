@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./igraci.css" />
+    <link rel="icon" type="image/x-icon" href="./slike/favikon.png" />
+    <title>Igrači - Radnički Niš</title>
+  </head>
+  <body>
+    <div id="navbar">
+      <nav>
+        <!-- Napomena: pojedine reference/linkovi su ostavljeni prazni dok se ne implementiraju u kodu. Za ovo vreme, stajaće placeholder-i -->
+        <a href="./index.html"
+          ><img src="./slike/r_logo_boja.png" alt="FK Radnički Niš"
+        /></a>
+        <!-- Ovaj tag vodi na početnu stranicu -->
+        <a href="./vesti.html">VESTI</a>
+        <!-- Ovaj tag vodi na sekciju sa vestima -->
+        <a href="./istorija.html">ISTORIJA</a>
+        <!-- Ovaj tag vodi na sekciju sa istorijom -->
+        <a href="./prodavnica.html">PRODAVNICA</a>
+        <!-- Ovaj tag vodi na stranicu sa informacijama o prodavnici -->
+        <a href="./struktura.html">STRUKTURA KLUBA</a>
+        <!-- Ovaj tag vodi na stranicu koja sadrži detaljnije informacije o strukturi kluba -->
+         <a href="./igraci.html">IGRAČI</a>
+         <!-- Ovaj tag vodi na stranicu koja sadrži širi spektar informacija o igračima -->
+        <a href="./prodavnica.html#korpa" id="navbarKorpaBtn" class="navbar-korpa-link"><img src="./slike/Buying (1).png" alt="Korpa"><span id="navbarKorpaBrojac">(0)</span></a>
+        <!-- Ovaj tag pokušava da vodi korisnika do korpe -->
+
+        <div class="search-container" id="searchContainer">
+          <!-- Ovaj tag predstavlja polje za pretragu -->
+          <input
+            type="search"
+            id="pretraga"
+            placeholder="Pretraži..."
+            aria-label="Pretraži sajt"
+          />
+
+          <button
+            type="button"
+            id="searchToggle"
+            aria-label="Otvori pretragu"
+            aria-expanded="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="25"
+              height="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <main class="igraci-stranica">
+      <div class="pozadina-trake" aria-hidden="true">
+        <span class="traka traka-crvena-1"></span>
+        <span class="traka traka-crvena-2"></span>
+        <span class="traka traka-plava-2"></span>
+      </div>
+
+      <div class="igraci-sadrzaj">
+        <header class="igraci-zaglavlje">
+          <h1>Igrači</h1>
+          <p class="igraci-brojac" id="igraciBrojac">0/0</p>
+        </header>
+
+        <div class="igraci-filteri" id="igraciFilteri" role="tablist" aria-label="Filter po kategorijama">
+  <button type="button" class="filter-btn aktivna" data-pozicija="Svi">Svi</button>
+  <button type="button" class="filter-btn" data-pozicija="Golmani">Golmani</button>
+  <button type="button" class="filter-btn" data-pozicija="Odbrana">Odbrana</button>
+  <button type="button" class="filter-btn" data-pozicija="Vezni">Vezni</button>
+  <button type="button" class="filter-btn" data-pozicija="Napad">Napad</button>
+</div>
+
+<div class="pozicije-filteri" id="pozicijeFilteri" aria-label="Filter po pozicijama"></div>
+
+        <section class="igraci-okvir">
+          <div class="igraci-mreza" id="igraciMreza"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- POP-UP PROFIL IGRAČA -->
+    <div
+      class="igrac-modal-pozadina"
+      id="igracModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalIgracIme"
+    >
+      <div class="igrac-modal-kartica">
+        <button
+          type="button"
+          class="igrac-modal-zatvori"
+          id="zatvoriIgracModal"
+          aria-label="Zatvori profil igrača"
+        >
+          &times;
+        </button>
+
+        <div class="igrac-modal-banner">
+          <div class="igrac-modal-levo">
+            <h2 id="modalIgracIme">Marko <span>2</span><br />Mijailović</h2>
+          </div>
+
+          <img
+            id="modalIgracSlika"
+            class="igrac-modal-slika"
+            src=""
+            alt=""
+          />
+
+          <div class="igrac-modal-statistike">
+            <div class="stat-stavka">
+              <span class="stat-oznaka">Godine</span>
+              <strong class="stat-vrednost" id="modalIgracGodine">28</strong>
+            </div>
+            <div class="stat-stavka">
+              <span class="stat-oznaka">Pozicija</span>
+              <strong class="stat-vrednost" id="modalIgracPozicija">ŠB</strong>
+            </div>
+            <div class="stat-stavka">
+              <span class="stat-oznaka">Državl.</span>
+              <img
+                id="modalIgracZastava"
+                class="stat-zastava"
+                src=""
+                alt="Državljanstvo"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="igrac-modal-sekcije" id="modalIgracSekcije"></div>
+      </div>
+    </div>
+
+    <footer class="glavni-futer">
+      <div class="futer-sadrzaj">
+        <div class="futer-info">
+          <h4><span class="futer-tacka"></span> FK RADNIČKI NIŠ</h4>
+          <div class="futer-linija"></div>
+          <p>Stadion Čair, 9. brigade bb,</p>
+          <p>18000 Niš, Srbija</p>
+          <p>+381 18 52 72 59</p>
+          <p>prsluzba@fkradnickinis.rs</p>
+        </div>
+
+        <div class="futer-sponzori">
+          <span class="sponzor-mts">mts</span>
+          <span class="sponzor-maxbet">MAXBET</span>
+          <span class="sponzor-masita">MASITA</span>
+        </div>
+
+        <button
+          type="button"
+          id="nazadNaVrh"
+          class="futer-vrh-btn"
+          title="Nazad na vrh"
+          aria-label="Nazad na vrh"
+        >
+          &#8593;
+        </button>
+      </div>
+
+      <div class="futer-dno">
+        <p>2026 &copy; ETS Nikola Tesla</p>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script src="./igraci.js"></script>
+  </body>
+</html>

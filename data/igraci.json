@@ -1,0 +1,70 @@
+{
+  "ukupnoPlanirano": 50,
+  "igraci": [
+    {
+      "id": "marko-mijailovic",
+      "ime": "Marko",
+      "prezime": "Mijailović",
+      "broj": 2,
+      "kategorija": "Odbrana",
+      "pozicijaSkraceno": "RB",
+      "pozicijaPuno": "Štoper / Desni bek",
+      "godine": 28,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 31.png",
+      "profilSlika": "./slike/igraci/profili/image-52.png",
+      "karijera": [
+        "Mijailović je počeo da trenira u požeskoj Slogi, a pre nego što je pristupio mlađim kategorijama Crvene zvezde, kraći period proveo je u Partizanu. Prvom timu Crvene zvezde priključen je za vreme trenerskog mandata Nenada Lalatovića.\nNastupio je na prijateljskoj utakmici protiv Udinezea, 15. novembra 2014. godine, kada je ušao u igru umesto Bogdana Planića. Nešto kasnije, istog meseca, našao se na klupi za rezervne igrače na utakmici protiv OFK Beograda.\nU januaru 2015. godine prosleđen je Kolubari, za koju nije zabeležio zvanične nastupe. Tokom iste godine odigrao je nekoliko prijateljskih utakmica za Crvenu zvezdu. \nPočetkom 2016. godine ustupljen je Bežaniji, a pozajmica je tokom leta produžena za još jednu sezonu. U međuvremenu se priključio zimskim pripremama matičnog kluba, ali nije ostao u sastavu za nastavak sezone.\nU leto 2017. godine potpisao je trogodišnji ugovor sa Radom, koji je raskinut naredne godine. Nakon toga je još jednu polusezonu proveo u Bežaniji. Početkom 2019. godine potpisao je za šabačku Mačvu, u kojoj je ostao do isteka ugovora, leta 2021. godine. Nedugo zatim, kao slobodan igrač, potpisao je za Voždovac.\nNakon dve sezone i 65 zvaničnih nastupa, napustio je klub tokom leta 2023. godine. Početkom septembra iste godine potpisao je ugovor sa Olimpijom iz Ljubljane.\nU februaru 2024. godine postao je član subotičkog Spartaka, u kojem je ostao do leta 2025. godine, kada je sporazumno raskinuo ugovor. Dana 18. jula 2025. godine predstavljen je kao novi fudbaler Radničkog iz Niša."
+      ],
+      "reprezentacija": [
+        "Nastupao je za mlađe reprezentativne selekcije Srbije, a bio je pozivan i u seniorski sastav."
+      ],
+      "nacinIgre": [
+        "Polivalentan defanzivac koji može da odgovori na poziciji štopera, beka i zadnjeg veznog."
+      ]
+    },
+    {
+      "id": "petar-maslarevic",
+      "ime": "Petar",
+      "prezime": "Maslarević",
+      "broj": 91,
+      "kategorija": "Golmani",
+      "pozicijaSkraceno": "GK",
+      "pozicijaPuno": "Golman",
+      "godine": 23,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 28.png",
+      "profilSlika": "./slike/igraci/profili/image-52.png",
+      "karijera": [
+        "Čuvar mreže u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+    {
+      "id": "petar-maslarevic",
+      "ime": "Petar",
+      "prezime": "Maslarević",
+      "broj": 91,
+      "kategorija": "Golmani",
+      "pozicijaSkraceno": "ST",
+      "pozicijaPuno": "Golman",
+      "godine": 23,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/maslarevic_kartica.png",
+      "profilSlika": "./slike/igraci/maslarevic_profil.png",
+      "karijera": [
+        "Čuvar mreže u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    }
+  ]
+}
