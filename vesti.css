@@ -447,3 +447,180 @@ main > section {
     align-items: flex-start;
   }
 }
+
+/* =========================================
+   RESPONSIVE / TELEFON (@media)
+   ========================================= */
+@media (max-width: 900px) {
+  body {
+    padding-top: 105px;
+  }
+
+  #navbar nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 6px 10px;
+    gap: 2px 4px;
+  }
+
+  #navbar a {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+
+  #navbar a img {
+    width: 36px;
+  }
+
+  .search-container {
+    margin-left: 0;
+    margin-right: 0;
+    height: 34px;
+  }
+
+  .search-container.active #pretraga {
+    width: 140px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 118px;
+  }
+
+  #navbar {
+    border-bottom-width: 4px;
+  }
+
+  #navbar nav {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+
+  #navbar a {
+    font-size: 12.5px;
+    padding: 5px 6px;
+  }
+
+  #navbar a img {
+    width: 32px;
+  }
+
+  #navbar a.navbar-korpa-link {
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  #navbar a.navbar-korpa-link img {
+    width: 24px;
+  }
+
+  .search-container {
+    height: 32px;
+  }
+
+  #searchToggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  #searchToggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .search-container.active #pretraga {
+    width: 125px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .traka {
+    width: 34%;
+  }
+
+  .futer-sadrzaj {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 20px 64px;
+    gap: 28px;
+  }
+
+  .futer-linija {
+    width: 200px;
+  }
+
+  .futer-info p {
+    font-size: 14.5px;
+  }
+
+  .futer-sponzori {
+    margin-right: 0;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sponzor-mts {
+    font-size: 42px;
+  }
+
+  .sponzor-maxbet {
+    font-size: 22px;
+  }
+
+  .sponzor-masita {
+    font-size: 24px;
+  }
+
+  .futer-vrh-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .vesti-stranica {
+    padding: 24px 12px 50px;
+  }
+
+  .istaknuta-vest {
+    padding: 16px;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .istaknuta-vest-slika img {
+    height: 200px;
+  }
+
+  .istaknuta-vest-tekst h2 {
+    font-size: 18px;
+  }
+
+  .vesti-lista-okvir {
+    padding: 18px 16px;
+    gap: 24px;
+  }
+
+  .vest-stavka {
+    gap: 14px;
+  }
+
+  .vest-stavka-slika img {
+    height: 185px;
+  }
+
+  .vest-stavka-dno {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-opsirnije {
+    padding: 7px 18px;
+    font-size: 12.5px;
+  }
+}

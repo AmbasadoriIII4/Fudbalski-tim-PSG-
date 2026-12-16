@@ -46,20 +46,188 @@
       ]
     },
     {
-      "id": "petar-maslarevic",
-      "ime": "Petar",
-      "prezime": "Maslarević",
-      "broj": 91,
+      "id": "dejan-stanivukovic",
+      "ime": "Dejan",
+      "prezime": "Stanivuković",
+      "broj": 94,
       "kategorija": "Golmani",
-      "pozicijaSkraceno": "ST",
+      "pozicijaSkraceno": "GK",
       "pozicijaPuno": "Golman",
-      "godine": 23,
+      "godine": 32,
       "drzavljanstvo": "Srbija",
       "zastava": "./slike/zastave/rs.png",
-      "karticaSlika": "./slike/igraci/maslarevic_kartica.png",
-      "profilSlika": "./slike/igraci/maslarevic_profil.png",
+      "karticaSlika": "./slike/igraci/image 29.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
       "karijera": [
         "Čuvar mreže u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+     {
+      "id": "strahinja-manojlovic",
+      "ime": "Strahinja",
+      "prezime": "Manojlović",
+      "broj": 98,
+      "kategorija": "Golmani",
+      "pozicijaSkraceno": "GK",
+      "pozicijaPuno": "Golman",
+      "godine": 24,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 30.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
+      "karijera": [
+        "Čuvar mreže u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+    {
+      "id": "marko-mijailovic",
+      "ime": "Marko",
+      "prezime": "Mijailović",
+      "broj": 2,
+      "kategorija": "centralni bek (štoper)",
+      "pozicijaSkraceno": "CB",
+      "pozicijaPuno": "Centralni Bek",
+      "godine": 29,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 31.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
+      "karijera": [
+        "Odbrambeni igrač u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+    {
+      "id": "ranko-jokic",
+      "ime": "Ranko",
+      "prezime": "Jokić",
+      "broj": 3,
+      "kategorija": "centralni bek (štoper)",
+      "pozicijaSkraceno": "CB",
+      "pozicijaPuno": "Centralni Bek",
+      "godine": 27,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 32.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
+      "karijera": [
+        "Odbrambeni igrač u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+     {
+      "id": "uros-vitas",
+      "ime": "Uroš",
+      "prezime": "Vitas",
+      "broj": 4,
+      "kategorija": "centralni bek (štoper)",
+      "pozicijaSkraceno": "CB",
+      "pozicijaPuno": "Centralni Bek",
+      "godine": 34,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 33.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
+      "karijera": [
+        "Odbrambeni igrač u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+     {
+      "id": "marko-radic",
+      "ime": "Marko",
+      "prezime": "Radić",
+      "broj": 13,
+      "kategorija": "desni bek",
+      "pozicijaSkraceno": "RB",
+      "pozicijaPuno": "Desni Bek",
+      "godine": 19,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 34.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
+      "karijera": [
+        "Odbrambeni igrač u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+     {
+      "id": "lamont-rocester",
+      "ime": "Lamont",
+      "prezime": "Ročester",
+      "broj": 14,
+      "kategorija": "levi bek",
+      "pozicijaSkraceno": "LB",
+      "pozicijaPuno": "Levi Bek",
+      "godine": 23,
+      "drzavljanstvo": "Jamajka",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 35.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
+      "karijera": [
+        "Odbrambeni igrač u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+    {
+      "id": "dusan-pavlovic",
+      "ime": "Dušan",
+      "prezime": "Pavlović",
+      "broj": 15,
+      "kategorija": "centralni bek (štoper)",
+      "pozicijaSkraceno": "CB",
+      "pozicijaPuno": "Centralni Bek",
+      "godine": 22,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 36.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
+      "karijera": [
+        "Odbrambeni igrač u sastavu FK Radnički Niš."
+      ],
+      "reprezentacija": [],
+      "nacinIgre": [
+        "Siguran na liniji i pri istrčavanjima u kaznenom prostoru."
+      ]
+    },
+    {
+      "id": "milijan-ilic",
+      "ime": "Milijan",
+      "prezime": "Ilić",
+      "broj": 24,
+      "kategorija": "levi bek",
+      "pozicijaSkraceno": "LB",
+      "pozicijaPuno": "Levi Bek",
+      "godine": 33,
+      "drzavljanstvo": "Srbija",
+      "zastava": "./slike/zastave/rs.png",
+      "karticaSlika": "./slike/igraci/image 37.png",
+      "profilSlika": "./slike/igraci/stanivukovic_profil.png",
+      "karijera": [
+        "Odbrambeni igrač u sastavu FK Radnički Niš."
       ],
       "reprezentacija": [],
       "nacinIgre": [

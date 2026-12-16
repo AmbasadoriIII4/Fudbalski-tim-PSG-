@@ -794,3 +794,238 @@ main > section {
   opacity: 0.45;
   pointer-events: none;
 }
+
+/* =========================================
+   RESPONSIVE / TELEFON (@media)
+   ========================================= */
+@media (max-width: 900px) {
+  body {
+    padding-top: 105px;
+  }
+
+  #navbar nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 6px 10px;
+    gap: 2px 4px;
+  }
+
+  #navbar a {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+
+  #navbar a img {
+    width: 36px;
+  }
+
+  .search-container {
+    margin-left: 0;
+    margin-right: 0;
+    height: 34px;
+  }
+
+  .search-container.active #pretraga {
+    width: 140px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 118px;
+  }
+
+  #navbar {
+    border-bottom-width: 4px;
+  }
+
+  #navbar nav {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+
+  #navbar a {
+    font-size: 12.5px;
+    padding: 5px 6px;
+  }
+
+  #navbar a img {
+    width: 32px;
+  }
+
+  #navbar a.navbar-korpa-link {
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  #navbar a.navbar-korpa-link img {
+    width: 24px;
+  }
+
+  .search-container {
+    height: 32px;
+  }
+
+  #searchToggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  #searchToggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .search-container.active #pretraga {
+    width: 125px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .traka {
+    width: 34%;
+  }
+
+  .futer-sadrzaj {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 20px 64px;
+    gap: 28px;
+  }
+
+  .futer-linija {
+    width: 200px;
+  }
+
+  .futer-info p {
+    font-size: 14.5px;
+  }
+
+  .futer-sponzori {
+    margin-right: 0;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sponzor-mts {
+    font-size: 42px;
+  }
+
+  .sponzor-maxbet {
+    font-size: 22px;
+  }
+
+  .sponzor-masita {
+    font-size: 24px;
+  }
+
+  .futer-vrh-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sop-mreza {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .dres-detalj-okvir {
+    flex-direction: column;
+    gap: 24px;
+    padding: 22px;
+  }
+
+  .dres-detalj-galerija {
+    width: 100%;
+    flex: none;
+  }
+
+  .dres-detalj-opcije {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .prodavnica-stranica {
+    padding: 24px 12px 56px;
+  }
+
+  .sop-pretraga-kutija {
+    width: 100%;
+  }
+
+  .sop-naslov {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .sop-mreza {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .dres-slika-okvir {
+    height: 200px;
+  }
+
+  .dres-detalj-okvir {
+    padding: 16px;
+  }
+
+  .dres-detalj-galerija {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .dres-minijature {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .minijatura-btn {
+    width: 52px;
+    height: 60px;
+  }
+
+  .dres-glavna-slika {
+    width: 100%;
+    height: 240px;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+
+  .dres-detalj-opcije h2 {
+    font-size: 18px;
+  }
+
+  .modal-kartica {
+    padding: 26px 18px 30px;
+  }
+
+  .modal-naslov {
+    font-size: 23px;
+    margin-bottom: 20px;
+  }
+
+  .korpa-stavka {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .korpa-stavka-slika {
+    width: 96px;
+    height: 110px;
+  }
+
+  .korpa-kontrole {
+    justify-content: center;
+  }
+}

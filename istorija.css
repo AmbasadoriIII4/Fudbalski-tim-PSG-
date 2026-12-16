@@ -402,3 +402,174 @@ main > section {
     align-items: flex-start;
   }
 }
+
+/* =========================================
+   RESPONSIVE / TELEFON (@media)
+   ========================================= */
+@media (max-width: 900px) {
+  body {
+    padding-top: 105px;
+  }
+
+  #navbar nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 6px 10px;
+    gap: 2px 4px;
+  }
+
+  #navbar a {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+
+  #navbar a img {
+    width: 36px;
+  }
+
+  .search-container {
+    margin-left: 0;
+    margin-right: 0;
+    height: 34px;
+  }
+
+  .search-container.active #pretraga {
+    width: 140px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 118px;
+  }
+
+  #navbar {
+    border-bottom-width: 4px;
+  }
+
+  #navbar nav {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+
+  #navbar a {
+    font-size: 12.5px;
+    padding: 5px 6px;
+  }
+
+  #navbar a img {
+    width: 32px;
+  }
+
+  #navbar a.navbar-korpa-link {
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  #navbar a.navbar-korpa-link img {
+    width: 24px;
+  }
+
+  .search-container {
+    height: 32px;
+  }
+
+  #searchToggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  #searchToggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .search-container.active #pretraga {
+    width: 125px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .traka {
+    width: 34%;
+  }
+
+  .futer-sadrzaj {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 20px 64px;
+    gap: 28px;
+  }
+
+  .futer-linija {
+    width: 200px;
+  }
+
+  .futer-info p {
+    font-size: 14.5px;
+  }
+
+  .futer-sponzori {
+    margin-right: 0;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sponzor-mts {
+    font-size: 42px;
+  }
+
+  .sponzor-maxbet {
+    font-size: 22px;
+  }
+
+  .sponzor-masita {
+    font-size: 24px;
+  }
+
+  .futer-vrh-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .istorija-stranica {
+    padding: 24px 12px 56px;
+  }
+
+  .istorija-glavni-naslov {
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+
+  .istorija-blok {
+    margin-bottom: 38px;
+  }
+
+  .istorija-blok h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .istorija-slika img {
+    max-height: 230px;
+    border-radius: 10px;
+  }
+
+  .istorija-opis-slike {
+    font-size: 14px;
+  }
+
+  .istorija-tekst-kartica {
+    padding: 16px 18px;
+  }
+
+  .istorija-tekst-kartica p {
+    font-size: 13.5px;
+  }
+}
