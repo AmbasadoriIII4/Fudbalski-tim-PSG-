@@ -1,0 +1,51 @@
+{
+  "istaknuta": {
+    "id": "kup-dubocica",
+    "naslov": "Kup Srbije: Radnički spreman za Dubočicu",
+    "slika": "./slike/vest_glavna.png",
+    "kratakOpis": "Fudbalski klub Radnički gostovaće u šesnaestini finala Kupa Srbije ekipi Dubočice. O tome kakva su očekivanja pred ovaj važan kup duel govorili su šef stručnog štaba i prvotimci niškog tima na konferenciji za medije na stadionu Čair.",
+    "datum": "novembar 17, 2026",
+    "datetime": "2026-11-17"
+  },
+  "vesti": [
+    {
+      "id": "petrovic-izderic",
+      "naslov": "Petrović strelac za Srbiju, Izderić u dresu Austrije!",
+      "slika": "./slike/background_2.webp",
+      "banerSlika": "./slike/background_2.webp",
+      "kratakOpis": "Fudbaleri Radničkog Đorđe Petrović i Luka Izderić zadužili su tokom novembarske reprezentativne pauze dresove Srbije, odnosno Austrije, i zabeležili zapažene nastupe na međunarodnoj sceni.",
+      "datum": "novembar 12, 2026",
+      "datetime": "2026-11-12",
+      "pasusi": [
+        "Fudbaleri Radničkog Đorđe Petrović i Luka Izderić zadužili su tokom novembarske reprezentativne pauze dresove Srbije, odnosno Austrije, i zabeležili zapažene nastupe na međunarodnoj sceni.",
+        "Obojica fudbalera vraćaju se na stadion Čair spremni za nastavak prvenstvenih obaveza u Superligi Srbije."
+      ],
+      "citat": "Velika je čast nastupati za reprezentaciju i predstavljati Radnički na međunarodnom nivou.",
+      "unutrasnjaSlika": "./slike/background_2.webp",
+      "detaljiUtakmice": [],
+      "prethodni": "Saša Caki Stojanović novi sportski direktor Radničkog"
+    },
+    {
+      "id": "imt-pobeda",
+      "naslov": "Osvojena važna tri boda, savladan IMT!",
+      "slika": "./slike/rad-imt.jpg",
+      "banerSlika": "./slike/vest_glavna.png",
+      "kratakOpis": "Fudbaleri Radničkog savladali su ekipu IMT-a u 18. kolu Superlige Srbije. Meč na „Čairu“ završen je rezultatom 3:2 (1:0).",
+      "datum": "novembar 10, 2026",
+      "datetime": "2026-11-10",
+      "pasusi": [
+        "Fudbaleri Radničkog savladali su ekipu IMT-a u 18. kolu Superlige Srbije. Meč na „Čairu“ završen je rezultatom 3:2 (1:0).",
+        "Domaći su do gola došli u 15. minutu kada je mrežu gostiju načeo Ranko Jokić, posle asistencije Miloša Roševića. Drugi gol postigao je Stefan Veličković u 50. minutu, dok je pobedu doneo Dušan Jovanović u 81. minutu."
+      ],
+      "citat": "Što se nas samih tiče, odakle bih krenuo. Kada igramo ono što treniramo, mi dolazimo u prilike...",
+      "unutrasnjaSlika": "./slike/rad-imt.jpg",
+      "detaljiUtakmice": [
+        "Radnički Niš - IMT 3:2 (1:0)",
+        "Niš, stadion „Čair“;",
+        "Sudija: Predrag Janjuš (Pančevo);",
+        "Strelci: Ranko Jokić u 15, Stefan Veličković u 50. i Dušan Jovanović u 81. minutu (Radnički Niš); Aleksandar Sedlar u 54. i Ivan Martos u 73. minutu (IMT);"
+      ],
+      "prethodni": "Radnički spreman za meč sa IMT-om"
+    }
+  ]
+}

@@ -150,13 +150,13 @@ main > section {
     position: absolute;
     top: -10%;
     height: 120%;
-    width: 15%;
+    width: 10%;
   transform: skewX(-12deg);
 }
 
 .traka-crvena-1 { left: 5%; background: linear-gradient(to bottom, #F4F4F4, rgba(241,17,13,0.06)); }
-.traka-crvena-2 { left: 40%; background: linear-gradient(to bottom, #F4F4F4, rgba(241,17,13,0.06)); }
-.traka-plava-2  { left: 72%; background: linear-gradient(to bottom, #F4F4F4, rgba(76,76,255,0.20)); }
+.traka-crvena-2 { left: 63%; background: linear-gradient(to bottom, #F4F4F4, rgba(241,17,13,0.06)); }
+.traka-plava-2  { left: 83%; background: linear-gradient(to bottom, #F4F4F4, rgba(76,76,255,0.20)); }
 
 /* =========================================
    STRANICA ISTORIJA KLUBA
@@ -406,6 +406,7 @@ main > section {
 /* =========================================
    RESPONSIVE / TELEFON (@media)
    ========================================= */
+
 @media (max-width: 900px) {
   body {
     padding-top: 105px;
@@ -535,6 +536,10 @@ main > section {
     height: 40px;
     font-size: 20px;
   }
+
+  .traka-crvena-1 { left: 22%; background: linear-gradient(to bottom, #F4F4F4, rgba(241,17,13,0.06)); }
+  .traka-crvena-2 { left: 43%; background: linear-gradient(to bottom, #F4F4F4, rgba(241,17,13,0.06)); }
+  .traka-plava-2  { left: 63%; background: linear-gradient(to bottom, #F4F4F4, rgba(76,76,255,0.20)); }
 }
 
 @media (max-width: 600px) {
