@@ -1,0 +1,148 @@
+/* =========================================
+   ZASEBNA STRANICA VESTI (vest.html / GROUP 9)
+   ========================================= */
+
+.vest-detalj-stranica {
+  padding-top: 0;
+  padding-bottom: 72px;
+  min-height: calc(100vh - 80px);
+}
+
+.vest-baner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 360px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+.vest-baner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.76) 0%,
+    rgba(0, 0, 0, 0.32) 55%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+}
+
+.vest-baner-sadrzaj {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px 34px;
+  box-sizing: border-box;
+}
+
+.vest-baner-sadrzaj h1 {
+  margin: 0;
+  max-width: 720px;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.vest-detalj-okvir {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 34px auto 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.vest-clanak-kartica {
+  background: rgba(236, 236, 239, 0.96);
+  border: 1px solid #d5d5da;
+  border-radius: 6px;
+  padding: 36px 44px;
+  color: #111111;
+  font-size: 16px;
+  line-height: 1.65;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.vest-clanak-kartica h2 {
+  margin: 0 0 22px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.vest-clanak-kartica p {
+  margin: 0 0 16px;
+}
+
+.vest-clanak-kartica blockquote {
+  margin: 22px 0;
+  padding: 6px 0 6px 18px;
+  border-left: 4px solid #f1110d;
+  font-style: italic;
+  color: #1f1f1f;
+}
+
+.vest-clanak-kartica .vest-unutrasnja-slika {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 26px auto;
+  border-radius: 4px;
+}
+
+.vest-detalji-meta {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1.5px solid #c9c9d0;
+}
+
+.vest-detalji-meta p {
+  margin: 0 0 10px;
+}
+
+.vest-detalji-prethodni {
+  margin-top: 26px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.vest-detalji-prethodni a {
+  color: #00064a;
+  text-decoration: none;
+}
+
+.vest-detalji-prethodni a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .vest-baner {
+    height: 250px;
+  }
+
+  .vest-baner-sadrzaj {
+    padding: 0 18px 22px;
+  }
+
+  .vest-baner-sadrzaj h1 {
+    font-size: 28px;
+  }
+
+  .vest-clanak-kartica {
+    padding: 22px 18px;
+    font-size: 14.5px;
+  }
+
+  .vest-clanak-kartica h2 {
+    font-size: 20px;
+  }
+}

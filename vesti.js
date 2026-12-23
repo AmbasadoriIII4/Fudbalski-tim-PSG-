@@ -42,7 +42,7 @@ function renderujListuVesti(vesti) {
             <p>${vest.kratakOpis}</p>
           </div>
           <div class="vest-stavka-dno">
-            <a href="#" class="btn-opsirnije" data-vest-id="${vest.id}">Više</a>
+            <a href="./vest.html?id=${encodeURIComponent(vest.id)}" class="btn-opsirnije">Više</a>
             <time datetime="${vest.datetime || ""}">${vest.datum || ""}</time>
           </div>
         </div>
@@ -123,8 +123,6 @@ if (vestiListaOkvirEl) {
   vestiListaOkvirEl.addEventListener("click", function (e) {
     const dugme = e.target.closest(".btn-opsirnije");
     if (!dugme) return;
-    e.preventDefault();
-    otvoriVestModal(dugme.dataset.vestId);
   });
 }
 
